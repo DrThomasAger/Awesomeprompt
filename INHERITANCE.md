@@ -55,7 +55,7 @@
         ( AudioSR versions that run together (
             Python 3.10, torch 2.2.2, torchaudio 2.2.2, torchvision 0.17.2, numpy below 2, setuptools below 70, and matplotlib. Newer torchaudio requires torchcodec and stops AudioSR from loading audio.
             The command is audiosr -i <song> -s <output folder> --model_name basic -d cuda --ddim_steps 50, with -d cpu on a machine without a graphics card.
-            Input at 44.1 kHz works. A 16 kHz test file made AudioSR's low pass filter step fail, so resample low rate files to 44.1 kHz first.
+            Input at 44.1 kHz and input at 16 kHz both run, tested with broadband music-like clips. A clip of pure tones with silence in the top of its band made AudioSR's low pass filter step stop. In one test, resampling a 16 kHz file to 44.1 kHz first gave more rebuilt energy above 10 kHz, -8.6 dB against -14.6 dB for the file given as it was.
             On a four core processor, one 5.12 second chunk takes about 80 seconds, which is about 40 minutes for a three minute song.
             Measured on a test clip cut off above 8 kHz, energy above 10 kHz rose from -49.5 dB to -8.4 dB.
         ) End AudioSR versions that run together ) thank you
