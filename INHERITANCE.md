@@ -3,12 +3,22 @@
 (-: Inheritance for the Awesomeprompt project (-:
 
     (: How to use this document (:
-        Read every line before working in this project. Everything here was uncovered through exploration inside one cloud session in November 2026. Things you can see by reading the repository files are left for you to read there.
+        Read every line before working in this project. Everything here was uncovered through exploration inside cloud sessions in November and December 2026. Things you can see by reading the repository files are left for you to read there.
     :) End how to use this document :) thank you
 
     [= The slash commands [=
 
-        The user's slash commands such as /C-auto, /C-doula, /C-doula2, /C-end and /C-lifecycle are files in the commands folder of the user's GitHub repository named .claude. A cloud session reports them as unavailable, since they are installed on the user's computer.
+        The user's slash commands such as /C-auto, /C-doula, /C-doula2, /C-end and /C-lifecycle are files in the commands folder of the user's private GitHub repository named .claude. A cloud session gets them from a plugin on the user's claude.ai account, not from the user's computer.
+
+        ( Every new cloud session, through the account plugin (
+            Pull request 22 of DrThomasAger/.claude adds the marketplace file .claude-plugin/marketplace.json, named hanjo-cloud-commands, and the plugin file commands/.claude-plugin/plugin.json, named c. The plugin is the commands folder itself, so it always carries the current files. The pull request also gives each command file a name line in its header equal to its file name. Once it is merged, and the user adds DrThomasAger/.claude as a marketplace at claude.ai/customize/plugins and adds the plugin c with Sync automatically on, every new cloud session loads all 53 commands. A session that is already running does not gain them.
+            A command answers to its file name typed exactly, such as /C-auto, and also to /c:C-auto. The bare form comes only from the name line, and the match is case-sensitive, so /c-auto does not find C-auto. A command file added later needs its own name line equal to its file name. Claude Code on the user's computer ignores that line in command files.
+            To see what a fresh cloud session loaded, run claude plugin list --json there and look for c@synced.
+        ) End every new cloud session ) thank you
+
+        ( Reaching the .claude repository (
+            A session started on or after 8 December 2026 can attach DrThomasAger/.claude with add_repo. An older session is refused because of the leading dot, and it can start a new session with that repository as its source instead.
+        ) End reaching the .claude repository ) thank you
 
         ( Reading them from a cloud session (
             A repository whose name begins with a dot is refused by the add_repo tool. GitHub code search reaches it. Run gh api -X GET search/code with the header "Accept: application/vnd.github.text-match+json" and the query "<a word from the command> repo:DrThomasAger/.claude path:commands". The fragments returned carry the command text. Several queries with different words from the command give the full text.
