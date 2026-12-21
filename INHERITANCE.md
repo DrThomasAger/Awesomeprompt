@@ -3,12 +3,22 @@
 (-: Inheritance for the Awesomeprompt project (-:
 
     (: How to use this document (:
-        Read every line before working in this project. Everything here was uncovered through exploration inside one cloud session in November 2026. Things you can see by reading the repository files are left for you to read there.
+        Read every line before working in this project. Everything here was uncovered through exploration inside cloud sessions in November and December 2026. Things you can see by reading the repository files are left for you to read there.
     :) End how to use this document :) thank you
 
     [= The slash commands [=
 
-        The user's slash commands such as /C-auto, /C-doula, /C-doula2, /C-end and /C-lifecycle are files in the commands folder of the user's GitHub repository named .claude. A cloud session reports them as unavailable, since they are installed on the user's computer.
+        The user's slash commands such as /C-auto, /C-doula, /C-doula2, /C-end and /C-lifecycle are files in the commands folder of the user's private GitHub repository named .claude. A cloud session gets them from a plugin on the user's claude.ai account, not from the user's computer.
+
+        ( Every new cloud session, through the account plugin (
+            Pull request 22 of DrThomasAger/.claude adds the marketplace file .claude-plugin/marketplace.json, named hanjo-cloud-commands, and the plugin file commands/.claude-plugin/plugin.json, named c. The plugin is the commands folder itself, so it always carries the current files. The pull request also gives each command file a name line in its header equal to its file name. Once it is merged, and the user adds DrThomasAger/.claude as a marketplace at claude.ai/customize/plugins and adds the plugin c with Sync automatically on, every new cloud session loads all 53 commands. A session that is already running does not gain them.
+            A command answers to its file name typed exactly, such as /C-auto, and also to /c:C-auto. The bare form comes only from the name line, and the match is case-sensitive, so /c-auto does not find C-auto. A command file added later needs its own name line equal to its file name. Claude Code on the user's computer ignores that line in command files.
+            To see what a fresh cloud session loaded, run claude plugin list --json there and look for c@synced.
+        ) End every new cloud session ) thank you
+
+        ( Reaching the .claude repository (
+            A session started on or after 8 December 2026 can attach DrThomasAger/.claude with add_repo. An older session is refused because of the leading dot, and it can start a new session with that repository as its source instead.
+        ) End reaching the .claude repository ) thank you
 
         ( Reading them from a cloud session (
             A repository whose name begins with a dot is refused by the add_repo tool. GitHub code search reaches it. Run gh api -X GET search/code with the header "Accept: application/vnd.github.text-match+json" and the query "<a word from the command> repo:DrThomasAger/.claude path:commands". The fragments returned carry the command text. Several queries with different words from the command give the full text.
@@ -21,6 +31,32 @@
         ) End what each one means ) thank you
 
     =] End the slash commands =]
+
+    [= Starting work on the user's computer from a cloud session [=
+
+        ( The approval card (
+            list_environments shows one environment for each Remote Control folder of the user's computer and one with no folder. create_session with one of them is refused until the user answers an approval card on a trusted device. The refusal names the digest to pass to confirm_repository_trust, which shows the card. The first showing on 2026-12-21 came back as not counted, and the second was recorded. From then on the cloud session starts sessions and sends messages on his computer, and it works only from his trusted devices.
+        ) End the approval card ) thank you
+
+        ( After the start (
+            A session created this way starts when the computer picks it up. On 2026-12-21 it showed as connected and idle with its brief unread, and get_session showed zero tokens used, until a send_message arrived. Check the used tokens before saying that it runs.
+        ) End after the start ) thank you
+
+    =] End starting work on the user's computer =]
+
+    [= Commands and plugins inside a cloud session [=
+
+        A skill folder written to /root/.claude/skills/<name>/SKILL.md is callable in the same session moments later. c-completecommand with the text from main of .claude, and 42 older command copies from the osrs repository, were installed that way on 2026-12-21. A rebuilt container starts without them.
+        The .claude repository clones to /home/user/_.claude in a cloud session, so its commands folder is not read as project commands there.
+        The SavePlugin tool, called from a cloud session, answers that saving goes through a file. Send <name>.plugin with SendUserFile, and the user presses Save plugin on the card. ListPlugins shows whether a plugin is on the account. The file c.plugin with 55 commands waits on such a card in the session "Package .claude commands as an account plugin for cloud sessions".
+
+    =] End commands and plugins inside a cloud session =]
+
+    [= The Music Video Maker kit [=
+
+        A babashka kit that inventories a media folder, makes numbered contact sheets, stores labels, finds beats, plans shots, renders and checks music videos. It is built for branch claude/music-video-maker of the osrs repository, in the folder "Music Video Maker (AOR 2026-12-21)", and its README is the brief for the session that runs it on the user's computer.
+
+    =] End the Music Video Maker kit =]
 
     [= Changing a skill in the user's Claude account from a cloud session [=
 
@@ -92,5 +128,13 @@
         ) End the story ) thank you
 
     =] End second passage =]
+
+    [= The commands in cloud sessions, and where the later work lives [=
+
+        On 21 December 2026 the osrs cloud session reported that the account plugin with the C- commands reaches cloud sessions and that /c-completecommand loads there as a skill.
+
+        The work that followed in this session lives in six exploratory folders of the private smile client, on its branch claude/hexagon-hivemind: a hexagon hivemind engine, a Smile compatibility leaderboard, synthetic views of objects, a resonance walking simulator, mini courses, and a register of minimal waits. The smile client's INHERITANCE.md carries what only that session found. The music video kit specification is on the branch claude/music-video-kit of the private osrs repository.
+
+    =] End the commands in cloud sessions, and where the later work lives =]
 
 :-) End inheritance for the Awesomeprompt project :-) thank you
