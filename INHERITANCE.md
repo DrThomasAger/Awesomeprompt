@@ -32,6 +32,32 @@
 
     =] End the slash commands =]
 
+    [= Starting work on the user's computer from a cloud session [=
+
+        ( The approval card (
+            list_environments shows one environment for each Remote Control folder of the user's computer and one with no folder. create_session with one of them is refused until the user answers an approval card on a trusted device. The refusal names the digest to pass to confirm_repository_trust, which shows the card. The first showing on 2026-12-21 came back as not counted, and the second was recorded. From then on the cloud session starts sessions and sends messages on his computer, and it works only from his trusted devices.
+        ) End the approval card ) thank you
+
+        ( After the start (
+            A session created this way starts when the computer picks it up. On 2026-12-21 it showed as connected and idle with its brief unread, and get_session showed zero tokens used, until a send_message arrived. Check the used tokens before saying that it runs.
+        ) End after the start ) thank you
+
+    =] End starting work on the user's computer =]
+
+    [= Commands and plugins inside a cloud session [=
+
+        A skill folder written to /root/.claude/skills/<name>/SKILL.md is callable in the same session moments later. c-completecommand with the text from main of .claude, and 42 older command copies from the osrs repository, were installed that way on 2026-12-21. A rebuilt container starts without them.
+        The .claude repository clones to /home/user/_.claude in a cloud session, so its commands folder is not read as project commands there.
+        The SavePlugin tool, called from a cloud session, answers that saving goes through a file. Send <name>.plugin with SendUserFile, and the user presses Save plugin on the card. ListPlugins shows whether a plugin is on the account. The file c.plugin with 55 commands waits on such a card in the session "Package .claude commands as an account plugin for cloud sessions".
+
+    =] End commands and plugins inside a cloud session =]
+
+    [= The Music Video Maker kit [=
+
+        A babashka kit that inventories a media folder, makes numbered contact sheets, stores labels, finds beats, plans shots, renders and checks music videos. It is built for branch claude/music-video-maker of the osrs repository, in the folder "Music Video Maker (AOR 2026-12-21)", and its README is the brief for the session that runs it on the user's computer.
+
+    =] End the Music Video Maker kit =]
+
     [= Changing a skill in the user's Claude account from a cloud session [=
 
         The skills folder inside a cloud container is a temporary copy. The ListSkills and SearchSkills tools read the account's skills and have no write action.
