@@ -66,4 +66,31 @@
         Each episode has an intro, an outro, and a main song. The main song is an instrumental. Each video release is also a single instrumental release by the musical artist The Prompt Doctor.
     =] End V1CT0R10U5 release structure =]
 
+    [= Second passage, December 2026 [=
+
+        ( Plugins and skills from a cloud session (
+            The SavePlugin tool answers from a cloud session that saving works through a file. Zip the plugin folder, with its .claude-plugin/plugin.json, into a file named <name>.plugin and send it with SendUserFile. Its card carries a Save plugin button. Remove the .in_use folder that the synced copy carries before zipping.
+            The Smile skill now lives as the plugin smile-prompt-language-syntax, and 5t0ryt3ll3r as a plugin of the same name.
+            A version of the Smile skill with all 32 passages about unwholesomeness rewritten in positive terms was sent as smile-prompt-language-syntax.plugin on 21 December 2026, waiting for its Save plugin click.
+        ) End plugins and skills ) thank you
+
+        ( GitHub from this session (
+            gh api REST carries every GitHub action. A pull request leaves draft with gh api -X POST repos/<owner>/<repo>/pulls/<n>/ccr/ready_for_review and merges with gh api -X PUT repos/<owner>/<repo>/pulls/<n>/merge.
+            Pull requests 1, 2 and 3 of this repository are merged.
+        ) End GitHub from this session ) thank you
+
+        ( Other sessions (
+            mcp__claude-code-remote__list_sessions shows every session on the account, and send_message reaches other cloud sessions. The session titled "Make the C- commands available in cloud sessions" packaged the C- commands as the account plugin c, which appears once its Save plugin card is pressed.
+        ) End other sessions ) thank you
+
+        ( Seeing pages in a browser with a window (
+            xvfb-run -a node <script> runs Playwright with headless set to false on a virtual display, for screenshots taken by a browser with a window.
+        ) End seeing pages ) thank you
+
+        ( The story (
+            5T0RYT3LL3R chapter one, "The Dawn Gathering", opens at dawn in Lumbridge with N, HC and Purebuddha around a fire, keeping a seat for a fourth companion. Its measurement is warmth of the gathering, scored four, and the next part brings the fourth companion to the fire.
+        ) End the story ) thank you
+
+    =] End second passage =]
+
 :-) End inheritance for the Awesomeprompt project :-) thank you
