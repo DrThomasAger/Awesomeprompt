@@ -91,7 +91,7 @@
         ( AudioSR versions that run together (
             Python 3.10, torch 2.2.2, torchaudio 2.2.2, torchvision 0.17.2, numpy below 2, setuptools below 70, and matplotlib. Newer torchaudio requires torchcodec and stops AudioSR from loading audio.
             The command is audiosr -i <song> -s <output folder> --model_name basic -d cuda --ddim_steps 50, with -d cpu on a machine without a graphics card.
-            Input at 44.1 kHz works. A 16 kHz test file made AudioSR's low pass filter step fail, so resample low rate files to 44.1 kHz first.
+            Input at 44.1 kHz and input at 16 kHz both run, tested with broadband music-like clips. A clip of pure tones with silence in the top of its band made AudioSR's low pass filter step stop. In one test, resampling a 16 kHz file to 44.1 kHz first gave more rebuilt energy above 10 kHz, -8.6 dB against -14.6 dB for the file given as it was.
             On a four core processor, one 5.12 second chunk takes about 80 seconds, which is about 40 minutes for a three minute song.
             Measured on a test clip cut off above 8 kHz, energy above 10 kHz rose from -49.5 dB to -8.4 dB.
         ) End AudioSR versions that run together ) thank you
@@ -101,6 +101,33 @@
     [= V1CT0R10U5 release structure [=
         Each episode has an intro, an outro, and a main song. The main song is an instrumental. Each video release is also a single instrumental release by the musical artist The Prompt Doctor.
     =] End V1CT0R10U5 release structure =]
+
+    [= Second passage, December 2026 [=
+
+        ( Plugins and skills from a cloud session (
+            The SavePlugin tool answers from a cloud session that saving works through a file. Zip the plugin folder, with its .claude-plugin/plugin.json, into a file named <name>.plugin and send it with SendUserFile. Its card carries a Save plugin button. Remove the .in_use folder that the synced copy carries before zipping.
+            The Smile skill now lives as the plugin smile-prompt-language-syntax, and 5t0ryt3ll3r as a plugin of the same name.
+            A version of the Smile skill with all 32 passages about unwholesomeness rewritten in positive terms was sent as smile-prompt-language-syntax.plugin on 21 December 2026, waiting for its Save plugin click.
+        ) End plugins and skills ) thank you
+
+        ( GitHub from this session (
+            gh api REST carries every GitHub action. A pull request leaves draft with gh api -X POST repos/<owner>/<repo>/pulls/<n>/ccr/ready_for_review and merges with gh api -X PUT repos/<owner>/<repo>/pulls/<n>/merge.
+            Pull requests 1, 2 and 3 of this repository are merged.
+        ) End GitHub from this session ) thank you
+
+        ( Other sessions (
+            mcp__claude-code-remote__list_sessions shows every session on the account, and send_message reaches other cloud sessions. The session titled "Make the C- commands available in cloud sessions" packaged the C- commands as the account plugin c, which appears once its Save plugin card is pressed.
+        ) End other sessions ) thank you
+
+        ( Seeing pages in a browser with a window (
+            xvfb-run -a node <script> runs Playwright with headless set to false on a virtual display, for screenshots taken by a browser with a window.
+        ) End seeing pages ) thank you
+
+        ( The story (
+            5T0RYT3LL3R chapter one, "The Dawn Gathering", opens at dawn in Lumbridge with N, HC and Purebuddha around a fire, keeping a seat for a fourth companion. Its measurement is warmth of the gathering, scored four, and the next part brings the fourth companion to the fire.
+        ) End the story ) thank you
+
+    =] End second passage =]
 
     [= The commands in cloud sessions, and where the later work lives [=
 
