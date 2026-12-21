@@ -11,6 +11,7 @@
         The section "Changing a skill in the user's Claude account from a cloud session" gives the working delivery for skill edits.
         The section "Upscaling music" gives the model chain and the AudioSR versions that run together, useful for the V1CT0R10U5 project.
         The section "V1CT0R10U5 release structure" records the episode and single release structure.
+        The section "The commands in cloud sessions, and where the later work lives" confirms the C- commands load in cloud sessions and points to the smile client and osrs branches holding the later work.
     =] End what another project can take =]
 
 :-) End connection to the Awesomeprompt project :-) thank you
