@@ -68,7 +68,7 @@
 
     [= Music videos from the user's media [=
 
-        The cloud session "Make music videos from the private media folder" (21 and 22 December 2026) built a kit that makes one music video per song from the songs, clips and images in a folder, cut on the beat, with a check of every video. It is a babashka script that drives ffmpeg, a PowerShell script that installs both for all users on Windows, a double-click launcher and a Smile prompt for a Claude Code session on Ganesha. The kit, a demo and the full inheritance of that work belong in the private repository DrThomasAger/private-music-videos, offered to the user on 22 December 2026. Until the user creates it, the files are attachments in that session's conversation. The user's media stays on Ganesha and in private repositories.
+        The cloud session "Make music videos from the private media folder" (21 to 23 December 2026) built a kit that makes one music video per song from the songs, clips and images in a folder, cut on the beat, with a check of every video. It is a babashka script that drives ffmpeg, a PowerShell script that installs both for all users on Windows, a double-click launcher and a Smile prompt for a Claude Code session on Ganesha. The kit, a demo and the full inheritance of that work live in the user's private Google Drive folder "Music videos (private)", which only the user's own Google account can open, and in the private repository DrThomasAger/private-music-videos once the user creates it from the form offered on 22 December 2026. The full-size demo is an attachment in that session's conversation. The user's media stays on Ganesha and in those private places.
 
         ( Choosing where private work goes (
             Awesomeprompt is a public repository. gh api repos/<owner>/<repo> --jq .visibility shows any repository's visibility before something personal goes into it. offer_new_repository shows the user a form that creates a private repository with their own GitHub sign-in, and add_repo then attaches it for pushing.
@@ -80,7 +80,14 @@
             The babashka native image runs without java.util.TreeSet, Arrays/binarySearch and Arrays/fill. sorted-set with subseq, System/arraycopy and byte-array with a fill value do their work.
             ffmpeg 8.1 and newer read tiled iPhone HEIC photos through a plain conversion to PNG, which merges the tiles. A filter graph on the HEIC itself sees one 512 by 512 tile.
             gyan.dev offers its full Windows build as .7z and its essentials build as .zip. The essentials zip carries libx264 and zimg, everything the kit uses.
+            ffmpeg's blend filter counts its N variable from 1 on the first frame, and its T variable starts at 0, so a dissolve weight written as (T*fps+1)/(k+1) stays exact across 6.1, 8.1 and master.
+            signalstats YDIF on every frame of a finished video spikes exactly on a hard cut, which measures whether each cut landed on its planned frame. Loudness every 10 ms, matched within 300 ms either way, measures whether the audio lines up with the song.
         ) End techniques the kit proved ) thank you
+
+        ( Moving files between a cloud session and the user's computer (
+            Google Drive's create_file takes a file reference, sha256:<hex>:<absolute path>, in base64Content, and uploads a local file of up to about 7 MB. Larger files go as attachments with SendUserFile, or through a smaller copy. get_file_metadata with includeRichMetadata and get_file_permissions confirm that a new folder is private before anything goes into it.
+            When the user has a cloud session open in the Claude desktop app, the session gains the desktop tools, among them start_session, spawn_task and show_pane. start_session with target "local" places a card that starts a session on the user's computer with one click, and its prompt is the only context that session receives.
+        ) End moving files between a cloud session and the user's computer ) thank you
 
     =] End music videos from the user's media =]
 
