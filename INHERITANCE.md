@@ -3,7 +3,7 @@
 (-: Inheritance for the Awesomeprompt project (-:
 
     (: How to use this document (:
-        Read every line before working in this project. Everything here was uncovered through exploration inside one cloud session in November 2026. Things you can see by reading the repository files are left for you to read there.
+        Read every line before working in this project. Everything here was uncovered through exploration inside cloud sessions in November and December 2026. Things you can see by reading the repository files are left for you to read there.
     :) End how to use this document :) thank you
 
     [= The slash commands [=
@@ -12,6 +12,8 @@
 
         ( Reading them from a cloud session (
             A repository whose name begins with a dot is refused by the add_repo tool. GitHub code search reaches it. Run gh api -X GET search/code with the header "Accept: application/vnd.github.text-match+json" and the query "<a word from the command> repo:DrThomasAger/.claude path:commands". The fragments returned carry the command text. Several queries with different words from the command give the full text.
+            The qualifier path:commands with a quoted phrase, such as "Stage Three", followed by a jq filter on .path for the one file, returns that file's fragments. A full file path inside path: returns nothing. Stage headings make good phrases, and about one query in every seven seconds stays inside the search rate limit.
+            The user's personal instructions are custom-prompt.md at the root of the same repository, reached with filename:custom-prompt.md in place of path:commands.
         ) End reading them from a cloud session ) thank you
 
         ( What each one means (
@@ -40,7 +42,9 @@
 
     [= Reaching the user's computer [=
 
-        The user's computer lists six Remote Control folders, and each one is reported as unavailable to cloud sessions even with the Claude app up to date. The Downloads folder is outside that list. The spawn_task tool appears in some turns and is absent in others. When it is present, it places a Suggested task card that starts a session on the user's own computer with one click. A card titled "Upscale Suno songs in Downloads to 48 kHz" was placed this way.
+        The user's computer is named Ganesha. On 22 December 2026 it listed five Remote Control folders, Claude, Projects, V1CT0R10U5, osrs and Smile, and each one is reported as unavailable to cloud sessions even with the Claude app up to date. The Downloads folders are outside that list. Work on files there runs in a Claude Code session on Ganesha, and a cloud session prepares it as files the user saves there. The spawn_task tool appears in some turns and is absent in others. When it is present, it places a Suggested task card that starts a session on the user's own computer with one click. A card titled "Upscale Suno songs in Downloads to 48 kHz" was placed this way.
+
+        Messages from a cloud session to some of the user's other sessions need proof of a trusted device. confirm_repository_trust shows the user a card for it, answered in person on that device. Until then the user carries the message by pasting it into the other session.
 
         When the user writes "sumo songs", it means songs from the Suno music generator. The user's Google Drive contains voice memos and translated recordings, and no Suno songs.
 
@@ -61,6 +65,37 @@
         ) End AudioSR versions that run together ) thank you
 
     =] End upscaling music =]
+
+    [= Music videos from the user's media [=
+
+        The cloud session "Make music videos from the private media folder" (21 to 26 December 2026) built a kit that makes one music video per song from the songs, clips and images in a folder, cut on the beat, with a check of every video. It is a babashka script that drives ffmpeg, a PowerShell script that installs both for all users on Windows, a double-click launcher and a Smile prompt for a Claude Code session on Ganesha. The kit, a demo and the full inheritance of that work live in the user's private Google Drive folder "Music videos (private)", which only the user's own Google account can open. That folder is the one private home, and the GitHub repository offered on 22 December 2026 was retired on 26 December 2026. The full-size demo is an attachment in that session's conversation. The user's media stays on Ganesha and in those private places.
+
+        ( Choosing where private work goes (
+            Awesomeprompt is a public repository. gh api repos/<owner>/<repo> --jq .visibility shows any repository's visibility before something personal goes into it. offer_new_repository shows the user a form that creates a private repository with their own GitHub sign-in, and add_repo then attaches it for pushing.
+        ) End choosing where private work goes ) thank you
+
+        ( Techniques the kit proved (
+            A slow pan and zoom on a still moves smoothly with ffmpeg's perspective filter evaluated per frame, eval=frame with its in variable, on a canvas 1.25 times the output size. zoompan rounds its window to whole pixels and steps.
+            Beats come from five ffmpeg band energies joined with join and measured by astats, read by babashka into an onset envelope, an autocorrelation tempo and the Ellis dynamic programming tracker. Tempo agreement across 12 second windows tells steady songs from beatless ones.
+            The babashka native image runs without java.util.TreeSet, Arrays/binarySearch and Arrays/fill. sorted-set with subseq, System/arraycopy and byte-array with a fill value do their work.
+            ffmpeg 8.1 and newer read tiled iPhone HEIC photos through a plain conversion to PNG, which merges the tiles. A filter graph on the HEIC itself sees one 512 by 512 tile.
+            gyan.dev offers its full Windows build as .7z and its essentials build as .zip. The essentials zip carries libx264 and zimg, everything the kit uses.
+            ffmpeg's blend filter counts its N variable from 1 on the first frame, and its T variable starts at 0, so a dissolve weight written as (T*fps+1)/(k+1) stays exact across 6.1, 8.1 and master.
+            Each shot's ffmpeg start-up, opening the file, seeking and building the filters, takes about a third of its time. Starting the next shot's ffmpeg while the current shot is copied cut a 3-minute render from 201 s to 166 s, and the file came out byte for byte the same.
+            gyan.dev's essentials zip carries ffmpeg 9.1 and lists its libraries in its README.txt, which shows libx264, libzimg and libmp3lame without running the Windows binary.
+            signalstats YDIF on every frame of a finished video spikes exactly on a hard cut, which measures whether each cut landed on its planned frame. Loudness every 10 ms, matched within 300 ms either way, measures whether the audio lines up with the song.
+        ) End techniques the kit proved ) thank you
+
+        ( Windows programs in the cloud VM (
+            Wine 9.0 from Ubuntu's packages aborts at start with free(): invalid pointer in this VM, also under setarch -R, so Windows builds are checked through their own documentation here and run for real on Ganesha.
+        ) End Windows programs in the cloud VM ) thank you
+
+        ( Moving files between a cloud session and the user's computer (
+            Google Drive's create_file takes a file reference, sha256:<hex>:<absolute path>, in base64Content, and uploads a local file of up to about 7 MB. Larger files go as attachments with SendUserFile, or through a smaller copy. get_file_metadata with includeRichMetadata and get_file_permissions confirm that a new folder is private before anything goes into it.
+            When the user has a cloud session open in the Claude desktop app, the session gains the desktop tools, among them start_session, spawn_task and show_pane. start_session with target "local" places a card that starts a session on the user's computer with one click, and its prompt is the only context that session receives.
+        ) End moving files between a cloud session and the user's computer ) thank you
+
+    =] End music videos from the user's media =]
 
     [= V1CT0R10U5 release structure [=
         Each episode has an intro, an outro, and a main song. The main song is an instrumental. Each video release is also a single instrumental release by the musical artist The Prompt Doctor.
